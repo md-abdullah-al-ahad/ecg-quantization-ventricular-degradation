@@ -1,0 +1,149 @@
+{
+  "study": "Matched selected-recipe W4A4 QAT versus equal-budget FP32 fine-tuning, 3 architectures x 5 original seeds",
+  "created_utc": "2026-11-18T11:33:10Z",
+  "source_hashes": {
+    "src/models.py": "f7a096fa99eacec509b86a4162eebea2aa36513f13e7cbed13abae99070ee973",
+    "src/quantization_contract.py": "eb6480acfc9cbd68d3c6a25501def5c4f506c7344f2100a95bb00b634085aedf",
+    "src/quantize_eval.py": "5b26c46302801096001955b0e96a6ddb225e1685102dde08175a6815d55ecc18",
+    "src/data_loader.py": "93c8ef4f1217516681b697e00accc9a991f52dc337e4db89ac43c76593e87210",
+    "src/per_channel_ptq_pilot.py": "e6193c09cc2ccd8f2672f8bdeb8436246fbe1cfb7b7e08cb1e4cd3715254ad30",
+    "src/activation_range_pilot.py": "09d886a6f65f5504bfb102f44409e39694df5af54f2088af1b73e1c05da46ce4",
+    "src/relu_signedness_pilot.py": "cb3c8adfc78371eb531e75102f8592ecb74aa314138cb6f86fa42b719b4cb25c",
+    "src/ptq_confirmation.py": "8abc8316468200a3fc5b966340f34ee1f2f5967575868e617443d6f05fd918f0",
+    "src/matched_qat.py": "d2022235c040e98decb9d34bd61dfb0ec4a2989b7667df016f1b7e928adac46c"
+  },
+  "checkpoints": {
+    "cnn": {
+      "42": {
+        "path": "checkpoints/cnn_fp32_best.pth",
+        "sha256": "7bbf6d3fd1ba473f2fca40fc207d92c5f2ac50fcf59e4137af9416668e832846"
+      },
+      "43": {
+        "path": "checkpoints/cnn_fp32_seed43_best.pth",
+        "sha256": "ea8e1a8ab41267e0c26675ec08d9fc098eeaa5a526c90e7b5231103fdb19ecf2"
+      },
+      "44": {
+        "path": "checkpoints/cnn_fp32_seed44_best.pth",
+        "sha256": "e8659349e505184835ed8ab093e636fd351ea26527ea1b281399c9c77c979f5a"
+      },
+      "45": {
+        "path": "checkpoints/cnn_fp32_seed45_best.pth",
+        "sha256": "b24b6f5c17e0a3556d1c196745c6510970f5349afe3244873ce127e1a4679cba"
+      },
+      "46": {
+        "path": "checkpoints/cnn_fp32_seed46_best.pth",
+        "sha256": "36bd30a05fe6943c843abd5a79c88e1dbc0bf5c40d08b2e209cc10c5a592b853"
+      }
+    },
+    "tcn": {
+      "42": {
+        "path": "checkpoints/tcn_fp32_best.pth",
+        "sha256": "8f49a5d5144dd7b1114649c095f44b81ce1e81d67d31881b61776253fd89b6fc"
+      },
+      "43": {
+        "path": "checkpoints/tcn_fp32_seed43_best.pth",
+        "sha256": "3564b0860f04327bb281ee2a6d515a0b1e0b1787c735b02efa194db520bf3a4e"
+      },
+      "44": {
+        "path": "checkpoints/tcn_fp32_seed44_best.pth",
+        "sha256": "71d154912d1dff703a9382af0ad385a8f406f5b454bed045976e79643064af03"
+      },
+      "45": {
+        "path": "checkpoints/tcn_fp32_seed45_best.pth",
+        "sha256": "5613de79ddf8d23a8d237e398daef9964c85fe5362851c3448868c2acba16016"
+      },
+      "46": {
+        "path": "checkpoints/tcn_fp32_seed46_best.pth",
+        "sha256": "fb16ba16627d8ac35435f799ea6638ee009ba7351b96a085b22b366b41cf6389"
+      }
+    },
+    "transformer": {
+      "42": {
+        "path": "checkpoints/transformer_fp32_best.pth",
+        "sha256": "4b19d3df5d3767af4568225906ebd85ca7774b1d30cd060139e30013c2e413f0"
+      },
+      "43": {
+        "path": "checkpoints/transformer_fp32_seed43_best.pth",
+        "sha256": "b08cd4eb1950af95dcfa70a7fc4b3e1e324756ab2c6d5b31f961314caa4257c0"
+      },
+      "44": {
+        "path": "checkpoints/transformer_fp32_seed44_best.pth",
+        "sha256": "325dd33ebbb9e82ce57657b1c50e1426a9bfe0c6170462f442301d4d1dc5d733"
+      },
+      "45": {
+        "path": "checkpoints/transformer_fp32_seed45_best.pth",
+        "sha256": "bec7577a7756ed6044abf8dd650fe59d87e374fbba26c00ce62e81e6f1445492"
+      },
+      "46": {
+        "path": "checkpoints/transformer_fp32_seed46_best.pth",
+        "sha256": "6ee5fc7f5ffd643bfdfe6fba6c6908df0d5f9543639f20c80f7b8417c59fc2d5"
+      }
+    }
+  },
+  "original_dataset_sha256": "5d073bfc48b97dae9122869793f508e5ba2a81af72aac5edc4af344408c2d37e",
+  "training_data_sha256": "96a5c50453c0170735890dd4a0b2df293c9774e37d1a392b58183f8ceb94b432",
+  "pilot_data_sha256": "0e3a8a96938008f82bc84f3507e9b50efd0ff60a7bf82ab5780abaf67aa4685b",
+  "ptq_development_sha256": "34e2aa71b51c92e0fc97b29031a2ed04a0bbc6b3a3937e85aa9a52b24600b08b",
+  "ptq_selection_sha256": "0a625e1b970e100b28119babaaf70f1e075163bd6fe675eac3634c6f07fb9311",
+  "architectures": [
+    "cnn",
+    "tcn",
+    "transformer"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "training_counts_N_S_V_F_Q": [
+    64964,
+    840,
+    4850,
+    406,
+    13
+  ],
+  "selected_policies": {
+    "cnn": "unsigned_mse",
+    "tcn": "mse",
+    "transformer": "percentile_99"
+  },
+  "training": {
+    "epochs": 5,
+    "learning_rate": 0.0002,
+    "batch_size": 256,
+    "optimizer": "Adam, default betas/epsilon, no weight decay/scheduler/gradient clipping",
+    "loss": "weighted cross entropy; sqrt inverse class frequency, clipped to [0.5,5], training labels only"
+  },
+  "matched_contract": "Inference BatchNorm folded before BOTH arms; no running BN updates. QAT weights Conv1d/Linear only, axis-0 max [-7,7], recomputed from FP32 shadow weights each forward with detached scales. Activation numeric scales/placements are frozen from selected PTQ, no EMA, range refitting, or learned scales. CNN hidden unsigned 0..15 after ReLU; final head and all TCN/Transformer activations signed [-7,7]. Biases, positional embeddings, LayerNorm and auxiliary arithmetic remain FP32 and trainable as applicable. No autocast or TF32. Float64 intermediates reproduce CPU float32 weight-scale/grid division; convolution/linear weights, network arithmetic, and gradients stay float32. Activation divisors retain original PTQ Python-scalar arithmetic.",
+  "gradient": "Clipped straight-through derivative equals 1 within [qmin*scale,qmax*scale], zero outside; no scale gradients.",
+  "paired_control": "Same original checkpoint, folded topology, 5 epochs, optimizer, training loss, seed, minibatch order, and dropout RNG initialization for QAT/FP32 fine-tuning. No architecture/loss/hyperparameter search. FP32 control quantization disabled. All original train beats used each epoch.",
+  "checkpoint_selection": "Per arm/seed maximize validation V AP, ties V F1 then five-class Macro-F1; retain earlier epoch on exact tie. Epoch 0 eligible, so validation may choose no fine-tuning. Finish and save all 30 checkpoint selections before loading test arrays. Also report complete development curves, including final-epoch validation metrics.",
+  "checks": "Preflight ALL 15 initial QAT models before any new training: quantized weights and full validation logits must exactly equal selected PTQ. Activation buffers fixed through training; best QAT and FP32 test logits must exactly equal materialized inference models. Save original and materialized checkpoints and all selected validation/test probabilities and predictions.",
+  "test_arms": [
+    "original_FP32",
+    "selected_PTQ",
+    "fp32_finetune",
+    "qat"
+  ],
+  "limits": "Fixed original subject-disjoint split and one calibration draw; mean/sample SD across five paired training seeds conditional on previously validation-selected quantizer. Existing data/test inspected in earlier studies; not a new untouched holdout. QAT is frozen-range selected-recipe fine-tuning, not a reproduction of legacy per-tensor/EMA QAT or comprehensive optimizer search; no external datasets/integer kernels/manuscript replacement. Original checkpoint recipe inconsistencies remain inherited.",
+  "amendments": [
+    {
+      "previous_protocol_sha256": "55139c5b325b900ffb3998967072e10ffc1477af2ef907986535240d5074b34e",
+      "stage": "Before any test evaluation; partial training completed",
+      "change": "Keep the FP32 test reference on CPU using a deep copy for GPU inference, so subsequent PTQ folding matches the preceding study. Only evaluation reference device handling changed. Completed training fits and selection rules remain identical; unfinished fit restarts from the same seed/checkpoint.",
+      "training_or_selection_changed": false
+    },
+    {
+      "previous_protocol_sha256": "e9dbad90ba24131a8f819b0de138461bf21ab36e2e11f218e4aecabaf99b5b2e",
+      "previous_protocol_file": "protocol_v2.json",
+      "stage": "Before any test evaluation; 18 completed provisional fits",
+      "change": "Use PTQ Python-scalar activation division; CUDA tensor division crossed an activation rounding boundary in TCN seed 46. Use float64 intermediates to reproduce the CPU float32 weight grid exactly on GPU. Preflight all 15 weights and full validation logits before further training. Restart all 9 provisional QAT fits; preserve only 9 FP32 fits whose arithmetic is unaffected. No seeds, epochs, loss, optimizer, policy, scales, or checkpoint-selection rule changed.",
+      "training_or_selection_changed": true,
+      "changed_training_arithmetic": "QAT quantizer numerical implementation only",
+      "provisional_qat_fits_discarded": 9,
+      "fp32_fits_reused": 9
+    }
+  ]
+}

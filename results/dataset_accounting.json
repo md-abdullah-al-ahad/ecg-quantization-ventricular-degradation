@@ -1,0 +1,21 @@
+{
+  "description": "Dataset-role accounting for the ECG TinyML study",
+  "counts": {
+    "mitbih_total_substrate": 100645,
+    "mitbih_train": 71073,
+    "mitbih_validation": 10382,
+    "mitbih_heldout_test": 19190,
+    "incart_external_evaluation": 175757,
+    "svdb_external_evaluation": 184427,
+    "external_evaluation_total": 360184,
+    "final_heldout_external_evaluation": 379374,
+    "total_study_substrate": 460829
+  },
+  "roles": {
+    "training": "MIT-BIH training partition only",
+    "model_selection": "MIT-BIH validation partition; excluded from final evaluation",
+    "internal_evaluation": "MIT-BIH held-out test partition",
+    "external_evaluation": "INCART and SVDB test cohorts",
+    "final_evaluation_definition": "MIT-BIH held-out test plus INCART and SVDB external cohorts"
+  }
+}

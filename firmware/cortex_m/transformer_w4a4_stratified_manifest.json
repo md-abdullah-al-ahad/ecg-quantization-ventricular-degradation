@@ -1,0 +1,211 @@
+{
+  "model": "transformer",
+  "precision": "W4A4",
+  "weight_bits": 4,
+  "activation_bits": 4,
+  "calibration": {
+    "strategy": "stratified",
+    "samples": 500,
+    "seed": 42
+  },
+  "batchnorm_folding": [],
+  "runtime_scope": "serialization only; not bit-exact CMSIS-NN validation",
+  "tensors": [
+    {
+      "name": "pos_embed",
+      "role": "fp32_parameter",
+      "storage": "fp32",
+      "elements": 1056,
+      "bytes": 4224
+    },
+    {
+      "name": "conv_embed.weight",
+      "role": "conv_or_linear_weight",
+      "storage": "packed_int4",
+      "elements": 48,
+      "bytes": 24,
+      "scale": 0.07845645291464669
+    },
+    {
+      "name": "conv_embed.bias",
+      "role": "bias",
+      "storage": "fp32",
+      "elements": 16,
+      "bytes": 64
+    },
+    {
+      "name": "rr_proj.weight",
+      "role": "conv_or_linear_weight",
+      "storage": "packed_int4",
+      "elements": 4,
+      "bytes": 2,
+      "scale": 0.13788679667881557
+    },
+    {
+      "name": "ln1.weight",
+      "role": "fp32_parameter",
+      "storage": "fp32",
+      "elements": 16,
+      "bytes": 64
+    },
+    {
+      "name": "ln1.bias",
+      "role": "bias",
+      "storage": "fp32",
+      "elements": 16,
+      "bytes": 64
+    },
+    {
+      "name": "mha.q_proj.weight",
+      "role": "conv_or_linear_weight",
+      "storage": "packed_int4",
+      "elements": 256,
+      "bytes": 128,
+      "scale": 0.06202978321484157
+    },
+    {
+      "name": "mha.q_proj.bias",
+      "role": "bias",
+      "storage": "fp32",
+      "elements": 16,
+      "bytes": 64
+    },
+    {
+      "name": "mha.k_proj.weight",
+      "role": "conv_or_linear_weight",
+      "storage": "packed_int4",
+      "elements": 256,
+      "bytes": 128,
+      "scale": 0.0566868611744472
+    },
+    {
+      "name": "mha.k_proj.bias",
+      "role": "bias",
+      "storage": "fp32",
+      "elements": 16,
+      "bytes": 64
+    },
+    {
+      "name": "mha.v_proj.weight",
+      "role": "conv_or_linear_weight",
+      "storage": "packed_int4",
+      "elements": 256,
+      "bytes": 128,
+      "scale": 0.04627412131854466
+    },
+    {
+      "name": "mha.v_proj.bias",
+      "role": "bias",
+      "storage": "fp32",
+      "elements": 16,
+      "bytes": 64
+    },
+    {
+      "name": "mha.out_proj.weight",
+      "role": "conv_or_linear_weight",
+      "storage": "packed_int4",
+      "elements": 256,
+      "bytes": 128,
+      "scale": 0.047536879777908325
+    },
+    {
+      "name": "mha.out_proj.bias",
+      "role": "bias",
+      "storage": "fp32",
+      "elements": 16,
+      "bytes": 64
+    },
+    {
+      "name": "ln2.weight",
+      "role": "fp32_parameter",
+      "storage": "fp32",
+      "elements": 16,
+      "bytes": 64
+    },
+    {
+      "name": "ln2.bias",
+      "role": "bias",
+      "storage": "fp32",
+      "elements": 16,
+      "bytes": 64
+    },
+    {
+      "name": "ffn.0.weight",
+      "role": "conv_or_linear_weight",
+      "storage": "packed_int4",
+      "elements": 2048,
+      "bytes": 1024,
+      "scale": 0.07199451753071376
+    },
+    {
+      "name": "ffn.0.bias",
+      "role": "bias",
+      "storage": "fp32",
+      "elements": 128,
+      "bytes": 512
+    },
+    {
+      "name": "ffn.2.weight",
+      "role": "conv_or_linear_weight",
+      "storage": "packed_int4",
+      "elements": 2048,
+      "bytes": 1024,
+      "scale": 0.03721206954547337
+    },
+    {
+      "name": "ffn.2.bias",
+      "role": "bias",
+      "storage": "fp32",
+      "elements": 16,
+      "bytes": 64
+    },
+    {
+      "name": "ln3.weight",
+      "role": "fp32_parameter",
+      "storage": "fp32",
+      "elements": 16,
+      "bytes": 64
+    },
+    {
+      "name": "ln3.bias",
+      "role": "bias",
+      "storage": "fp32",
+      "elements": 16,
+      "bytes": 64
+    },
+    {
+      "name": "classifier.weight",
+      "role": "conv_or_linear_weight",
+      "storage": "packed_int4",
+      "elements": 90,
+      "bytes": 45,
+      "scale": 0.07528759752001081
+    },
+    {
+      "name": "classifier.bias",
+      "role": "bias",
+      "storage": "fp32",
+      "elements": 5,
+      "bytes": 20
+    }
+  ],
+  "activation_scales": {
+    "classifier": 0.6723395756312779,
+    "conv_embed": 0.763810362134661,
+    "ffn.0": 0.4758968693869455,
+    "ffn.2": 0.648198059626988,
+    "mha.k_proj": 0.4026327133178711,
+    "mha.out_proj": 0.24320486613682338,
+    "mha.q_proj": 0.3866035597664969,
+    "mha.v_proj": 0.3182957172393799,
+    "rr_proj": 0.32778893198285786
+  },
+  "summary": {
+    "parameter_elements": 6643,
+    "low_bit_weight_bytes": 2631,
+    "fp32_auxiliary_bytes": 5524,
+    "activation_scale_bytes": 36,
+    "serialized_model_bytes": 8227,
+    "weight_scale_bytes": 36
+  }
+}

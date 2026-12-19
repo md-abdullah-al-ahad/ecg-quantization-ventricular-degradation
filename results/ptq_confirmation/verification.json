@@ -1,0 +1,302 @@
+{
+  "validation_evaluations": 125,
+  "test_evaluations": 75,
+  "source_reproduction": {
+    "cnn": {
+      "42": {
+        "fp32_confusion_exact": true,
+        "legacy_hard_metric_deltas": {
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "v_sensitivity": 0.0,
+          "v_precision": 0.0
+        },
+        "legacy_gpu_minus_original_cpu_v_ap_pp": 0.010927988834252833
+      },
+      "43": {
+        "fp32_confusion_exact": true,
+        "legacy_hard_metric_deltas": {
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "v_sensitivity": 0.0,
+          "v_precision": 0.0
+        },
+        "legacy_gpu_minus_original_cpu_v_ap_pp": 0.00928964779670638
+      },
+      "44": {
+        "fp32_confusion_exact": true,
+        "legacy_hard_metric_deltas": {
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "v_sensitivity": 0.0,
+          "v_precision": 0.0
+        },
+        "legacy_gpu_minus_original_cpu_v_ap_pp": 0.105760175617442
+      },
+      "45": {
+        "fp32_confusion_exact": true,
+        "legacy_hard_metric_deltas": {
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "v_sensitivity": 0.0,
+          "v_precision": 0.0
+        },
+        "legacy_gpu_minus_original_cpu_v_ap_pp": 0.22350661547807515
+      },
+      "46": {
+        "fp32_confusion_exact": true,
+        "legacy_hard_metric_deltas": {
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "v_sensitivity": 0.0,
+          "v_precision": 0.0
+        },
+        "legacy_gpu_minus_original_cpu_v_ap_pp": -0.0005539917520724913
+      }
+    },
+    "tcn": {
+      "42": {
+        "fp32_confusion_exact": true,
+        "legacy_hard_metric_deltas": {
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "v_sensitivity": 0.0,
+          "v_precision": 0.0
+        },
+        "legacy_gpu_minus_original_cpu_v_ap_pp": -0.2319098138180542
+      },
+      "43": {
+        "fp32_confusion_exact": true,
+        "legacy_hard_metric_deltas": {
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "v_sensitivity": 0.0,
+          "v_precision": 0.0
+        },
+        "legacy_gpu_minus_original_cpu_v_ap_pp": -0.055758861416133065
+      },
+      "44": {
+        "fp32_confusion_exact": true,
+        "legacy_hard_metric_deltas": {
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "v_sensitivity": 0.0,
+          "v_precision": 0.0
+        },
+        "legacy_gpu_minus_original_cpu_v_ap_pp": 0.20275912457993206
+      },
+      "45": {
+        "fp32_confusion_exact": true,
+        "legacy_hard_metric_deltas": {
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "v_sensitivity": 0.0,
+          "v_precision": 0.0
+        },
+        "legacy_gpu_minus_original_cpu_v_ap_pp": -0.13337750339493804
+      },
+      "46": {
+        "fp32_confusion_exact": true,
+        "legacy_hard_metric_deltas": {
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "v_sensitivity": 0.0,
+          "v_precision": 0.0
+        },
+        "legacy_gpu_minus_original_cpu_v_ap_pp": -0.010038499241504795
+      }
+    },
+    "transformer": {
+      "42": {
+        "fp32_confusion_exact": true,
+        "legacy_hard_metric_deltas": {
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "v_sensitivity": 0.0,
+          "v_precision": 0.0
+        },
+        "legacy_gpu_minus_original_cpu_v_ap_pp": 0.0
+      },
+      "43": {
+        "fp32_confusion_exact": true,
+        "legacy_hard_metric_deltas": {
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "v_sensitivity": 0.0,
+          "v_precision": 0.0
+        },
+        "legacy_gpu_minus_original_cpu_v_ap_pp": -0.1365556781620314
+      },
+      "44": {
+        "fp32_confusion_exact": true,
+        "legacy_hard_metric_deltas": {
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "v_sensitivity": 0.0,
+          "v_precision": 0.0
+        },
+        "legacy_gpu_minus_original_cpu_v_ap_pp": -0.07748780188578941
+      },
+      "45": {
+        "fp32_confusion_exact": true,
+        "legacy_hard_metric_deltas": {
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "v_sensitivity": 0.0,
+          "v_precision": 0.0
+        },
+        "legacy_gpu_minus_original_cpu_v_ap_pp": 0.04945368548619489
+      },
+      "46": {
+        "fp32_confusion_exact": true,
+        "legacy_hard_metric_deltas": {
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "v_sensitivity": 0.0,
+          "v_precision": 0.0
+        },
+        "legacy_gpu_minus_original_cpu_v_ap_pp": -0.04259946110432011
+      }
+    }
+  },
+  "paired_selected_minus_fp32": {
+    "cnn": {
+      "v_ap": {
+        "mean": 0.01662488534474038,
+        "sd": 0.035902783913696217,
+        "values": [
+          -0.008061387994499625,
+          -0.018771493248725513,
+          0.03820101864632708,
+          0.003576299935033833,
+          0.06817998938556613
+        ]
+      },
+      "v_f1": {
+        "mean": 0.0762796680855564,
+        "sd": 0.037912168211891355,
+        "values": [
+          0.09199596298716495,
+          0.0751326568362205,
+          0.1126013426154095,
+          0.08882631700061172,
+          0.01284206098837537
+        ]
+      },
+      "v_sensitivity": {
+        "mean": -0.03835616438356164,
+        "sd": 0.041333981079694264,
+        "values": [
+          -0.0031612223393044925,
+          -0.09325605900948364,
+          -0.042676501580611204,
+          -0.060063224446786134,
+          0.00737618545837726
+        ]
+      },
+      "v_precision": {
+        "mean": 0.10002133094613067,
+        "sd": 0.05504764448500103,
+        "values": [
+          0.11168520242516461,
+          0.09475316732129985,
+          0.15746737707670344,
+          0.1256297517748035,
+          0.010571156132681891
+        ]
+      }
+    },
+    "tcn": {
+      "v_ap": {
+        "mean": 0.0007936425607591669,
+        "sd": 0.13920310586578974,
+        "values": [
+          0.09159700572641627,
+          0.09075802695011248,
+          -0.012191989985875118,
+          -0.23627563108234556,
+          0.07008080119548776
+        ]
+      },
+      "v_f1": {
+        "mean": 0.0956178673535625,
+        "sd": 0.11325788651363859,
+        "values": [
+          0.16887275084392345,
+          0.15328288136780877,
+          0.19687557992172133,
+          -0.07248784824856258,
+          0.03154597288292155
+        ]
+      },
+      "v_sensitivity": {
+        "mean": -0.07860906217070604,
+        "sd": 0.12050102895233754,
+        "values": [
+          -0.035827186512118026,
+          -0.1680716543730243,
+          -0.24025289778714443,
+          0.04004214963119068,
+          0.011064278187565835
+        ]
+      },
+      "v_precision": {
+        "mean": 0.17574659684148292,
+        "sd": 0.20195571822758532,
+        "values": [
+          0.19003286577018247,
+          0.4271426707056724,
+          0.3057721513210832,
+          -0.06975895337021887,
+          0.02554424978069536
+        ]
+      }
+    },
+    "transformer": {
+      "v_ap": {
+        "mean": -0.03431809808045842,
+        "sd": 0.02939356726365127,
+        "values": [
+          -0.010522632569257784,
+          -0.07438832466913137,
+          -0.055547625407091794,
+          -0.023631351987221882,
+          -0.007500555769589301
+        ]
+      },
+      "v_f1": {
+        "mean": -0.0049065456567805475,
+        "sd": 0.05607832347728295,
+        "values": [
+          0.09173654631254252,
+          -0.04291803444664605,
+          -0.01168765987695819,
+          -0.016616783313475825,
+          -0.0450467969593652
+        ]
+      },
+      "v_sensitivity": {
+        "mean": -0.06037934668071654,
+        "sd": 0.10043039687578771,
+        "values": [
+          -0.1496311907270812,
+          0.04741833508956794,
+          -0.1306638566912539,
+          -0.11959957850368808,
+          0.050579557428872546
+        ]
+      },
+      "v_precision": {
+        "mean": 0.04349766435313829,
+        "sd": 0.1333936947937626,
+        "values": [
+          0.2569627327191312,
+          -0.043214001598781776,
+          0.05325134973547985,
+          0.041111547649272884,
+          -0.09062330673941071
+        ]
+      }
+    }
+  }
+}

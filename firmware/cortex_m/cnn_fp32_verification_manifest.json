@@ -1,0 +1,17 @@
+{
+  "model": "cnn",
+  "precision": "FP32",
+  "training_seed": 42,
+  "checkpoint": "checkpoints/cnn_fp32_best.pth",
+  "checkpoint_sha256": "7bbf6d3fd1ba473f2fca40fc207d92c5f2ac50fcf59e4137af9416668e832846",
+  "dataset": "data/mitbih_processed.npz",
+  "dataset_sha256": "5d073bfc48b97dae9122869793f508e5ba2a81af72aac5edc4af344408c2d37e",
+  "test_selection": "first 1000 held-out MIT-BIH beats, archive order",
+  "total_beats": 1000,
+  "float_serialization": "nine significant digits (binary32 round-trip)",
+  "artifact_sha256": {
+    "cnn_fp32_weights.h": "e979852438411ef50f26ed4501d77e5ec2011b0691242e013959f47cbb669d78",
+    "test_suite_data.bin": "9950c0a69bfecdbdf5d086e73b0ed01a656ac8ca8fb1dc8da1fe03322c335f89",
+    "sample_ecg_beats.h": "fffc8def71ea3ec26a735c8792ffc31479b5d821219e79f88167ceaa0644032d"
+  }
+}

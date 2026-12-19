@@ -1,0 +1,16 @@
+transformer reference 45 epoch 1 trainAcc 95.79 valAcc 88.5 valMacroF1 42.48 valVAP 97.49
+transformer reference 45 epoch 2 trainAcc 97.7 valAcc 90.82 valMacroF1 43.68 valVAP 96.5
+transformer reference 45 epoch 3 trainAcc 98.23 valAcc 89.88 valMacroF1 44.79 valVAP 97.4
+transformer reference 45 epoch 4 trainAcc 98.3 valAcc 90.29 valMacroF1 44.97 valVAP 96.21
+transformer reference 45 epoch 5 trainAcc 98.45 valAcc 91.7 valMacroF1 45.92 valVAP 96.42
+transformer reference 45 epoch 6 trainAcc 98.67 valAcc 90.35 valMacroF1 45.4 valVAP 96.51
+transformer reference 45 epoch 7 trainAcc 98.62 valAcc 91.12 valMacroF1 45.93 valVAP 96.42
+transformer reference 45 epoch 8 trainAcc 98.73 valAcc 90.3 valMacroF1 45.26 valVAP 95.27
+transformer reference 45 epoch 9 trainAcc 98.81 valAcc 90.42 valMacroF1 45.6 valVAP 97.22
+transformer reference 45 epoch 10 trainAcc 98.9 valAcc 90.99 valMacroF1 46.32 valVAP 97.16
+transformer reference 45 epoch 11 trainAcc 98.92 valAcc 91.04 valMacroF1 46.38 valVAP 97.37
+transformer reference 45 epoch 12 trainAcc 98.94 valAcc 90.77 valMacroF1 46.59 valVAP 97.62
+transformer reference 45 epoch 13 trainAcc 99.0 valAcc 91.21 valMacroF1 46.62 valVAP 96.78
+transformer reference 45 epoch 14 trainAcc 99.04 valAcc 90.96 valMacroF1 46.07 valVAP 97.13
+transformer reference 45 epoch 15 trainAcc 99.11 valAcc 91.53 valMacroF1 46.63 valVAP 97.87
+COMPLETE transformer reference 45 selected epoch 15

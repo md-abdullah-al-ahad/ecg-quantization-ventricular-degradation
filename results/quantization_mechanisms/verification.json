@@ -1,0 +1,21 @@
+{
+  "models": 45,
+  "recomputed_score_sets": 876,
+  "recomputed_layer_statistic_matrices": 2250,
+  "primary_score_sets": 714,
+  "uniform_transformer_extension_score_sets": 162,
+  "restorations": 303,
+  "focused_single_site_restorations": 213,
+  "all_canonical_calibration_outputs_exact": true,
+  "all_post_restoration_baselines_exact": true,
+  "cross_device_reference_differences": [
+    {
+      "model": "transformer_46_legacy",
+      "split": "test",
+      "predictions_exact": true,
+      "max_probability_difference": 0.2147783637046814,
+      "current_device_canonical_logits_exact": true,
+      "changed_probability_beats": 1
+    }
+  ]
+}

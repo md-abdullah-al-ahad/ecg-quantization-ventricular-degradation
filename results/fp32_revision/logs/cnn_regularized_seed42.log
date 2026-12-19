@@ -1,0 +1,21 @@
+cnn regularized 42 epoch 1 trainAcc 95.78 valAcc 91.88 valMacroF1 39.64 valVAP 97.62
+cnn regularized 42 epoch 2 trainAcc 97.81 valAcc 90.01 valMacroF1 41.75 valVAP 98.53
+cnn regularized 42 epoch 3 trainAcc 98.05 valAcc 88.09 valMacroF1 43.19 valVAP 98.88
+cnn regularized 42 epoch 4 trainAcc 98.25 valAcc 89.18 valMacroF1 44.25 valVAP 99.04
+cnn regularized 42 epoch 5 trainAcc 98.32 valAcc 88.18 valMacroF1 44.22 valVAP 98.85
+cnn regularized 42 epoch 6 trainAcc 98.37 valAcc 87.23 valMacroF1 43.94 valVAP 98.93
+cnn regularized 42 epoch 7 trainAcc 98.52 valAcc 84.97 valMacroF1 42.93 valVAP 98.49
+cnn regularized 42 epoch 8 trainAcc 98.55 valAcc 88.24 valMacroF1 44.44 valVAP 98.84
+cnn regularized 42 epoch 9 trainAcc 98.62 valAcc 89.9 valMacroF1 45.22 valVAP 98.88
+cnn regularized 42 epoch 10 trainAcc 98.66 valAcc 82.8 valMacroF1 41.92 valVAP 98.45
+cnn regularized 42 epoch 11 trainAcc 98.76 valAcc 87.47 valMacroF1 43.48 valVAP 98.67
+cnn regularized 42 epoch 12 trainAcc 98.83 valAcc 86.61 valMacroF1 43.56 valVAP 98.28
+cnn regularized 42 epoch 13 trainAcc 98.8 valAcc 79.66 valMacroF1 40.34 valVAP 97.82
+cnn regularized 42 epoch 14 trainAcc 98.82 valAcc 89.26 valMacroF1 44.99 valVAP 98.63
+cnn regularized 42 epoch 15 trainAcc 98.89 valAcc 86.5 valMacroF1 43.47 valVAP 98.47
+cnn regularized 42 epoch 16 trainAcc 98.95 valAcc 85.08 valMacroF1 42.32 valVAP 97.96
+cnn regularized 42 epoch 17 trainAcc 98.97 valAcc 86.03 valMacroF1 43.49 valVAP 98.42
+cnn regularized 42 epoch 18 trainAcc 98.95 valAcc 85.7 valMacroF1 43.02 valVAP 98.42
+cnn regularized 42 epoch 19 trainAcc 99.02 valAcc 86.14 valMacroF1 43.03 valVAP 98.34
+cnn regularized 42 epoch 20 trainAcc 98.97 valAcc 86.62 valMacroF1 43.27 valVAP 98.39
+COMPLETE cnn regularized 42 selected epoch 9

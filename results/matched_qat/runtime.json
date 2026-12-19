@@ -1,0 +1,16 @@
+{
+  "platform": "local CUDA fallback after Colab VM loss and replacement allocation timeouts",
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "cudnn": 92400,
+  "all_fits_saved_directly_to_local_disk": true,
+  "all_30_fits_restarted_with_final_corrected_implementation": true,
+  "versions": {
+    "torch": "2.14.0",
+    "numpy": "2.5.3",
+    "scikit-learn": "1.9.0",
+    "wfdb": "4.3.1"
+  },
+  "resumed_hash_verified_completed_fits_after_environment_restart": 11
+}

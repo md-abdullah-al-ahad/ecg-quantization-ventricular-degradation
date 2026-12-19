@@ -1,0 +1,22 @@
+{
+  "model": "cnn",
+  "precision": "FP32",
+  "checkpoint_sha256": "7bbf6d3fd1ba473f2fca40fc207d92c5f2ac50fcf59e4137af9416668e832846",
+  "compiler": "arm-none-eabi-gcc (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009",
+  "build_flags": "-mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -O3 -Wall -ffunction-sections -fdata-sections --specs=nosys.specs -Wl,--gc-sections -lm",
+  "text_bytes": 84888,
+  "data_bytes": 1728,
+  "bss_bytes": 10380,
+  "static_sram_bytes": 12108,
+  "static_sram_decimal_kb": 12.108,
+  "elf_sha256": "ab68094b5359c9c9e38cfb0682ba8efb132c71865c5e2fff8845296e156be6f3",
+  "source_sha256": {
+    "main.c": "c6fe3a6e3c998a111ddf42cbd96d7b2e19384e6f5685924ad1a9d929fe2482f5",
+    "ecg_infer.c": "57039e58c120f00e3ca1bd71a5da31cfe2c7cf2162f0e18ccd9067d3bb12f5d0",
+    "ecg_infer.h": "5d655417c8d858d40aa6e4e1757cda00054476ca625c48341d1820955bf24dda",
+    "cnn_fp32_weights.h": "e979852438411ef50f26ed4501d77e5ec2011b0691242e013959f47cbb669d78",
+    "sample_ecg_beats.h": "fffc8def71ea3ec26a735c8792ffc31479b5d821219e79f88167ceaa0644032d",
+    "Makefile": "2ef4ff7cf91997e1d91244bfa79cf21a3adc737cfe1fef84033c1f61a5d5d078"
+  },
+  "scope": "Cross-compiled Cortex-M4 ELF; static SRAM excludes runtime stack. No physical-device execution or low-bit validation."
+}

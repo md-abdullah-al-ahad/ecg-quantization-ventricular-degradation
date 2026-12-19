@@ -1,0 +1,156 @@
+{
+  "status": "PASS",
+  "checkpoint_sha256": "7bbf6d3fd1ba473f2fca40fc207d92c5f2ac50fcf59e4137af9416668e832846",
+  "total_beats_tested": 1000,
+  "pytorch_prediction_matches": 1000,
+  "pytorch_prediction_agreement_pct": 100.0,
+  "c_accuracy_pct": 53.7,
+  "pytorch_accuracy_pct": 53.7,
+  "max_logit_abs_difference": 2.29477882e-06,
+  "mean_logit_abs_difference": 3.32952477e-07,
+  "intermediate_layer_checks": [
+    {
+      "layer": "Stage1 Conv1D",
+      "size": 1584,
+      "max_diff": 3.57627869e-07,
+      "mean_diff": 2.30293615e-08,
+      "passed": true
+    },
+    {
+      "layer": "Stage1 BatchNorm",
+      "size": 1584,
+      "max_diff": 1.1920929e-06,
+      "mean_diff": 6.1890411e-08,
+      "passed": true
+    },
+    {
+      "layer": "Stage1 ReLU",
+      "size": 1584,
+      "max_diff": 7.15255737e-07,
+      "mean_diff": 3.00142808e-08,
+      "passed": true
+    },
+    {
+      "layer": "Stage1 MaxPool",
+      "size": 784,
+      "max_diff": 7.15255737e-07,
+      "mean_diff": 3.36713484e-08,
+      "passed": true
+    },
+    {
+      "layer": "Stage2 Conv1D",
+      "size": 800,
+      "max_diff": 9.53674316e-07,
+      "mean_diff": 6.50441478e-08,
+      "passed": true
+    },
+    {
+      "layer": "Stage2 BatchNorm",
+      "size": 800,
+      "max_diff": 1.43051147e-06,
+      "mean_diff": 9.11670242e-08,
+      "passed": true
+    },
+    {
+      "layer": "Stage2 ReLU",
+      "size": 800,
+      "max_diff": 9.53674316e-07,
+      "mean_diff": 4.24392042e-08,
+      "passed": true
+    },
+    {
+      "layer": "Stage2 MaxPool",
+      "size": 384,
+      "max_diff": 9.53674316e-07,
+      "mean_diff": 5.39633511e-08,
+      "passed": true
+    },
+    {
+      "layer": "Stage3 Conv1D",
+      "size": 768,
+      "max_diff": 7.74860382e-07,
+      "mean_diff": 9.05908237e-08,
+      "passed": true
+    },
+    {
+      "layer": "Stage3 BatchNorm",
+      "size": 768,
+      "max_diff": 2.86102295e-06,
+      "mean_diff": 2.39308662e-07,
+      "passed": true
+    },
+    {
+      "layer": "Stage3 ReLU",
+      "size": 768,
+      "max_diff": 2.86102295e-06,
+      "mean_diff": 1.14834016e-07,
+      "passed": true
+    },
+    {
+      "layer": "Stage3 AvgPool",
+      "size": 64,
+      "max_diff": 2.38418579e-07,
+      "mean_diff": 6.17001206e-08,
+      "passed": true
+    },
+    {
+      "layer": "RR Projection",
+      "size": 16,
+      "max_diff": 5.96046448e-08,
+      "mean_diff": 7.91624188e-09,
+      "passed": true
+    },
+    {
+      "layer": "Classifier Dense1",
+      "size": 32,
+      "max_diff": 7.15255737e-07,
+      "mean_diff": 1.29453838e-07,
+      "passed": true
+    },
+    {
+      "layer": "Classifier Dense2 Logits",
+      "size": 5,
+      "max_diff": 8.34465027e-07,
+      "mean_diff": 4.32133675e-07,
+      "passed": true
+    }
+  ],
+  "provenance": {
+    "model": "cnn",
+    "precision": "FP32",
+    "training_seed": 42,
+    "checkpoint": "checkpoints/cnn_fp32_best.pth",
+    "checkpoint_sha256": "7bbf6d3fd1ba473f2fca40fc207d92c5f2ac50fcf59e4137af9416668e832846",
+    "dataset": "data/mitbih_processed.npz",
+    "dataset_sha256": "5d073bfc48b97dae9122869793f508e5ba2a81af72aac5edc4af344408c2d37e",
+    "test_selection": "first 1000 held-out MIT-BIH beats, archive order",
+    "total_beats": 1000,
+    "float_serialization": "nine significant digits (binary32 round-trip)",
+    "artifact_sha256": {
+      "cnn_fp32_weights.h": "e979852438411ef50f26ed4501d77e5ec2011b0691242e013959f47cbb669d78",
+      "test_suite_data.bin": "9950c0a69bfecdbdf5d086e73b0ed01a656ac8ca8fb1dc8da1fe03322c335f89",
+      "sample_ecg_beats.h": "fffc8def71ea3ec26a735c8792ffc31479b5d821219e79f88167ceaa0644032d"
+    }
+  },
+  "host_build": {
+    "command": [
+      "gcc",
+      "-O3",
+      "-Wall",
+      "test_suite.c",
+      "ecg_infer.c",
+      "-o",
+      "test_suite",
+      "-lm"
+    ],
+    "compiler": "gcc (GCC) 16.2.1 20260810",
+    "source_sha256": {
+      "test_suite.c": "cb9bad9578a5f28283fa8b1f1cbeda5381006af86a432575f2e9fac980d77520",
+      "ecg_infer.c": "57039e58c120f00e3ca1bd71a5da31cfe2c7cf2162f0e18ccd9067d3bb12f5d0",
+      "ecg_infer.h": "5d655417c8d858d40aa6e4e1757cda00054476ca625c48341d1820955bf24dda",
+      "main.c": "c6fe3a6e3c998a111ddf42cbd96d7b2e19384e6f5685924ad1a9d929fe2482f5"
+    },
+    "executable_sha256": "307d275c7ade266536cfe0b056b61b4bdb1cc3e8f3420ef4c6c365a98ab3b336",
+    "sample_smoke_test": "PASS"
+  }
+}

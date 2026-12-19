@@ -1,0 +1,20 @@
+# Direct dependencies for quantized-ecg-tinyml (tested on Python 3.12).
+#
+# PyTorch CPU vs CUDA installation:
+#   - CPU-only (recommended for quick verification, unit tests, and plotting):
+#       pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cpu
+#       pip install -r requirements.txt
+#   - CUDA GPU (e.g., CUDA 13.0, used for full QAT / external runs):
+#       pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cu130
+#       pip install -r requirements.txt
+#   - Or default PyPI index (installs platform default PyTorch wheel):
+#       pip install -r requirements.txt
+
+torch==2.14.0
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.9.0
+matplotlib==3.11.1
+wfdb==4.3.1
+tqdm==4.70.0
+pytest==9.0.2

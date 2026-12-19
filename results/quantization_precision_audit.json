@@ -1,0 +1,377 @@
+{
+  "description": "PTQ precision audit with decoupled weight and activation bit-widths",
+  "metric_scale": "fraction",
+  "calibration": {
+    "primary_strategy": "stratified",
+    "strategies": [
+      "stratified",
+      "n_only_stress"
+    ],
+    "num_samples": 500,
+    "random_seed": 42
+  },
+  "precision_configurations": {
+    "W8A8": {
+      "weight_bits": 8,
+      "activation_bits": 8,
+      "quantized_tensors": "Conv1d/Linear weights and outputs",
+      "fp32_tensors": "biases, LayerNorm parameters, positional embeddings",
+      "batchnorm": "folded into preceding Conv1d before quantization"
+    },
+    "W4A8": {
+      "weight_bits": 4,
+      "activation_bits": 8,
+      "quantized_tensors": "Conv1d/Linear weights and outputs",
+      "fp32_tensors": "biases, LayerNorm parameters, positional embeddings",
+      "batchnorm": "folded into preceding Conv1d before quantization"
+    },
+    "W4A4": {
+      "weight_bits": 4,
+      "activation_bits": 4,
+      "quantized_tensors": "Conv1d/Linear weights and outputs",
+      "fp32_tensors": "biases, LayerNorm parameters, positional embeddings",
+      "batchnorm": "folded into preceding Conv1d before quantization"
+    }
+  },
+  "architectures": {
+    "cnn": {
+      "fp32_baseline": {
+        "accuracy": 0.7192287649817614,
+        "macro_f1": 0.2738836900950318,
+        "class_v_sensitivity": 0.7471022128556375,
+        "class_v_precision": 0.3566398390342052,
+        "sensitivity": {
+          "N": 0.7938416045255849,
+          "S": 0.014688601645123384,
+          "V": 0.7471022128556375,
+          "F": 0.3125,
+          "Q": 0.0
+        },
+        "fnr_v": 0.2528977871443625,
+        "class_v_pr_auc": 0.721429659022186
+      },
+      "W8A8": {
+        "stratified": {
+          "accuracy": 0.7282438770192808,
+          "macro_f1": 0.2767532950861982,
+          "class_v_sensitivity": 0.7444678609062171,
+          "class_v_precision": 0.3648334624322231,
+          "sensitivity": {
+            "N": 0.8052841347390075,
+            "S": 0.014688601645123384,
+            "V": 0.7444678609062171,
+            "F": 0.3125,
+            "Q": 0.0
+          },
+          "fnr_v": 0.2555321390937829,
+          "class_v_pr_auc": 0.7208213987883745
+        },
+        "n_only_stress": {
+          "accuracy": 0.7284523189161022,
+          "macro_f1": 0.2767325624626445,
+          "class_v_sensitivity": 0.7449947312961012,
+          "class_v_precision": 0.36424523441524986,
+          "sensitivity": {
+            "N": 0.805476986371818,
+            "S": 0.014688601645123384,
+            "V": 0.7449947312961012,
+            "F": 0.3125,
+            "Q": 0.0
+          },
+          "fnr_v": 0.25500526870389884,
+          "class_v_pr_auc": 0.7208665258541853
+        }
+      },
+      "W4A8": {
+        "stratified": {
+          "accuracy": 0.6138613861386139,
+          "macro_f1": 0.24144836002500317,
+          "class_v_sensitivity": 0.8514225500526871,
+          "class_v_precision": 0.2761921039138609,
+          "sensitivity": {
+            "N": 0.651581383389046,
+            "S": 0.0099882491186839,
+            "V": 0.8514225500526871,
+            "F": 0.34375,
+            "Q": 0.0
+          },
+          "fnr_v": 0.14857744994731292,
+          "class_v_pr_auc": 0.7173361867617001
+        },
+        "n_only_stress": {
+          "accuracy": 0.614382490880667,
+          "macro_f1": 0.24175521441467107,
+          "class_v_sensitivity": 0.8524762908324552,
+          "class_v_precision": 0.2773872792731013,
+          "sensitivity": {
+            "N": 0.652095654409874,
+            "S": 0.0099882491186839,
+            "V": 0.8524762908324552,
+            "F": 0.34375,
+            "Q": 0.0
+          },
+          "fnr_v": 0.14752370916754476,
+          "class_v_pr_auc": 0.7172496499214293
+        }
+      },
+      "W4A4": {
+        "stratified": {
+          "accuracy": 0.14867118290776446,
+          "macro_f1": 0.061864562398808595,
+          "class_v_sensitivity": 0.9831401475237092,
+          "class_v_precision": 0.10491987630025303,
+          "sensitivity": {
+            "N": 0.06338390331704809,
+            "S": 0.0005875440658049354,
+            "V": 0.9831401475237092,
+            "F": 0.0,
+            "Q": 0.0
+          },
+          "fnr_v": 0.01685985247629085,
+          "class_v_pr_auc": 0.5572805244973417
+        },
+        "n_only_stress": {
+          "accuracy": 0.22261594580510682,
+          "macro_f1": 0.095248602679115,
+          "class_v_sensitivity": 0.9720758693361433,
+          "class_v_precision": 0.11568848758465011,
+          "sensitivity": {
+            "N": 0.15588840318848032,
+            "S": 0.0011750881316098707,
+            "V": 0.9720758693361433,
+            "F": 0.0,
+            "Q": 0.0
+          },
+          "fnr_v": 0.027924130663856683,
+          "class_v_pr_auc": 0.62735642539284
+        }
+      }
+    },
+    "tcn": {
+      "fp32_baseline": {
+        "accuracy": 0.7303804064616988,
+        "macro_f1": 0.2685681726232575,
+        "class_v_sensitivity": 0.8814541622760801,
+        "class_v_precision": 0.31294425738870185,
+        "sensitivity": {
+          "N": 0.7911416816662381,
+          "S": 0.021151586368977675,
+          "V": 0.8814541622760801,
+          "F": 0.0,
+          "Q": 0.0
+        },
+        "fnr_v": 0.11854583772391991,
+        "class_v_pr_auc": 0.6826650576623537
+      },
+      "W8A8": {
+        "stratified": {
+          "accuracy": 0.7288692027097446,
+          "macro_f1": 0.26781027000767194,
+          "class_v_sensitivity": 0.8825079030558483,
+          "class_v_precision": 0.3114540721457791,
+          "sensitivity": {
+            "N": 0.7892131653381332,
+            "S": 0.020564042303172738,
+            "V": 0.8825079030558483,
+            "F": 0.0,
+            "Q": 0.0
+          },
+          "fnr_v": 0.11749209694415175,
+          "class_v_pr_auc": 0.6838419585347845
+        },
+        "n_only_stress": {
+          "accuracy": 0.7292860865033872,
+          "macro_f1": 0.2679497605177813,
+          "class_v_sensitivity": 0.8825079030558483,
+          "class_v_precision": 0.31180193596425915,
+          "sensitivity": {
+            "N": 0.7897274363589611,
+            "S": 0.020564042303172738,
+            "V": 0.8825079030558483,
+            "F": 0.0,
+            "Q": 0.0
+          },
+          "fnr_v": 0.11749209694415175,
+          "class_v_pr_auc": 0.6915106204117769
+        }
+      },
+      "W4A8": {
+        "stratified": {
+          "accuracy": 0.7059405940594059,
+          "macro_f1": 0.27250192014485736,
+          "class_v_sensitivity": 0.8429926238145417,
+          "class_v_precision": 0.2841918294849023,
+          "sensitivity": {
+            "N": 0.760349704294163,
+            "S": 0.0699177438307873,
+            "V": 0.8429926238145417,
+            "F": 0.0,
+            "Q": 0.0
+          },
+          "fnr_v": 0.15700737618545835,
+          "class_v_pr_auc": 0.5048684076349504
+        },
+        "n_only_stress": {
+          "accuracy": 0.7062011464304325,
+          "macro_f1": 0.27270710750974997,
+          "class_v_sensitivity": 0.845100105374078,
+          "class_v_precision": 0.28485171372757945,
+          "sensitivity": {
+            "N": 0.7604139881717665,
+            "S": 0.0699177438307873,
+            "V": 0.845100105374078,
+            "F": 0.0,
+            "Q": 0.0
+          },
+          "fnr_v": 0.15489989462592202,
+          "class_v_pr_auc": 0.5238975112997388
+        }
+      },
+      "W4A4": {
+        "stratified": {
+          "accuracy": 0.4313183949973945,
+          "macro_f1": 0.1683147713783833,
+          "class_v_sensitivity": 0.9863013698630136,
+          "class_v_precision": 0.1481247032758348,
+          "sensitivity": {
+            "N": 0.4116096682951916,
+            "S": 0.0011750881316098707,
+            "V": 0.9863013698630136,
+            "F": 0.0,
+            "Q": 0.0
+          },
+          "fnr_v": 0.013698630136986356,
+          "class_v_pr_auc": 0.6498472670463884
+        },
+        "n_only_stress": {
+          "accuracy": 0.4440854611776967,
+          "macro_f1": 0.1719754483464473,
+          "class_v_sensitivity": 0.9884088514225501,
+          "class_v_precision": 0.15073115860517436,
+          "sensitivity": {
+            "N": 0.42716636667523783,
+            "S": 0.0005875440658049354,
+            "V": 0.9884088514225501,
+            "F": 0.0,
+            "Q": 0.0
+          },
+          "fnr_v": 0.011591148577449917,
+          "class_v_pr_auc": 0.6231979510994609
+        }
+      }
+    },
+    "transformer": {
+      "fp32_baseline": {
+        "accuracy": 0.7704012506513809,
+        "macro_f1": 0.26818799925351566,
+        "class_v_sensitivity": 0.6701791359325606,
+        "class_v_precision": 0.3707373943456718,
+        "sensitivity": {
+          "N": 0.868603754178452,
+          "S": 0.0,
+          "V": 0.6701791359325606,
+          "F": 0.0,
+          "Q": 0.0
+        },
+        "fnr_v": 0.3298208640674394,
+        "class_v_pr_auc": 0.6187937155686191
+      },
+      "W8A8": {
+        "stratified": {
+          "accuracy": 0.7723293381969776,
+          "macro_f1": 0.26894861414381216,
+          "class_v_sensitivity": 0.6675447839831401,
+          "class_v_precision": 0.3745196571090748,
+          "sensitivity": {
+            "N": 0.8713036770377989,
+            "S": 0.0,
+            "V": 0.6675447839831401,
+            "F": 0.0,
+            "Q": 0.0
+          },
+          "fnr_v": 0.3324552160168599,
+          "class_v_pr_auc": 0.6178869941175545
+        },
+        "n_only_stress": {
+          "accuracy": 0.7726941115164148,
+          "macro_f1": 0.26920868190099084,
+          "class_v_sensitivity": 0.6691253951527925,
+          "class_v_precision": 0.3752955082742317,
+          "sensitivity": {
+            "N": 0.8715608125482129,
+            "S": 0.0,
+            "V": 0.6691253951527925,
+            "F": 0.0,
+            "Q": 0.0
+          },
+          "fnr_v": 0.33087460484720754,
+          "class_v_pr_auc": 0.6168508192308717
+        }
+      },
+      "W4A8": {
+        "stratified": {
+          "accuracy": 0.8546117769671704,
+          "macro_f1": 0.3077398724321865,
+          "class_v_sensitivity": 0.45574288724973655,
+          "class_v_precision": 0.9740990990990991,
+          "sensitivity": {
+            "N": 0.9986500385703265,
+            "S": 0.0,
+            "V": 0.45574288724973655,
+            "F": 0.0,
+            "Q": 0.0
+          },
+          "fnr_v": 0.5442571127502634,
+          "class_v_pr_auc": 0.6506835994629832
+        },
+        "n_only_stress": {
+          "accuracy": 0.8544033350703492,
+          "macro_f1": 0.30736997928467985,
+          "class_v_sensitivity": 0.4541622760800843,
+          "class_v_precision": 0.9729119638826185,
+          "sensitivity": {
+            "N": 0.998585754692723,
+            "S": 0.0,
+            "V": 0.4541622760800843,
+            "F": 0.0,
+            "Q": 0.0
+          },
+          "fnr_v": 0.5458377239199157,
+          "class_v_pr_auc": 0.6506373840532491
+        }
+      },
+      "W4A4": {
+        "stratified": {
+          "accuracy": 0.7683689421573736,
+          "macro_f1": 0.18039793274031674,
+          "class_v_sensitivity": 0.02370916754478398,
+          "class_v_precision": 0.04983388704318937,
+          "sensitivity": {
+            "N": 0.9449087168938031,
+            "S": 0.0005875440658049354,
+            "V": 0.02370916754478398,
+            "F": 0.0,
+            "Q": 0.0
+          },
+          "fnr_v": 0.976290832455216,
+          "class_v_pr_auc": 0.2661073191270552
+        },
+        "n_only_stress": {
+          "accuracy": 0.7658676393955185,
+          "macro_f1": 0.17906260890759307,
+          "class_v_sensitivity": 0.02107481559536354,
+          "class_v_precision": 0.0425531914893617,
+          "sensitivity": {
+            "N": 0.9422087940344561,
+            "S": 0.0,
+            "V": 0.02107481559536354,
+            "F": 0.0,
+            "Q": 0.0
+          },
+          "fnr_v": 0.9789251844046365,
+          "class_v_pr_auc": 0.26740111279142537
+        }
+      }
+    }
+  }
+}

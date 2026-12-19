@@ -1,0 +1,171 @@
+{
+  "study": "ICCIT 2844 FP32 baseline revision, version 1",
+  "created_utc": "2026-11-18T09:02:40Z",
+  "source_commit": "9af7e630704218d52d7a623b764a78c325786717",
+  "source_hashes": {
+    "src/fp32_revision.py": "50fab6f493d9aaa6029e53b850b652b3617ca106bfc7547b7e3b21ac9f120124",
+    "src/models.py": "f7a096fa99eacec509b86a4162eebea2aa36513f13e7cbed13abae99070ee973",
+    "src/train.py": "d5d09f51e35172b85b9a178ed8d0c296753f7f179d2a4c573e7d3e8f52ac8c30",
+    "src/data_loader.py": "93c8ef4f1217516681b697e00accc9a991f52dc337e4db89ac43c76593e87210",
+    "src/quantize_eval.py": "5b26c46302801096001955b0e96a6ddb225e1685102dde08175a6815d55ecc18",
+    "src/quantization_contract.py": "eb6480acfc9cbd68d3c6a25501def5c4f506c7344f2100a95bb00b634085aedf"
+  },
+  "dataset_sha256": "5d073bfc48b97dae9122869793f508e5ba2a81af72aac5edc4af344408c2d37e",
+  "split_change": "Swap development records 109 (validation to training) and 200 (training to validation). Test records are unchanged.",
+  "split_rationale": "Include raw L annotation examples in training and validation using development records; retain validation V coverage. New protocol, not a new seed of the old split.",
+  "partitions": {
+    "train": {
+      "records": [
+        "100",
+        "101",
+        "103",
+        "105",
+        "106",
+        "108",
+        "109",
+        "112",
+        "113",
+        "114",
+        "115",
+        "116",
+        "117",
+        "119",
+        "121",
+        "122",
+        "123",
+        "201",
+        "202",
+        "203",
+        "205",
+        "208",
+        "209",
+        "210",
+        "212",
+        "215",
+        "220",
+        "221",
+        "228",
+        "230",
+        "234"
+      ],
+      "subjects": [
+        "s100",
+        "s101",
+        "s103",
+        "s105",
+        "s106",
+        "s108",
+        "s109",
+        "s112",
+        "s113",
+        "s114",
+        "s115",
+        "s116",
+        "s117",
+        "s119",
+        "s121",
+        "s122",
+        "s123",
+        "s201_202",
+        "s203",
+        "s205",
+        "s208",
+        "s209",
+        "s210",
+        "s212",
+        "s215",
+        "s220",
+        "s221",
+        "s228",
+        "s230",
+        "s234"
+      ],
+      "beats": 71004,
+      "counts_N_S_V_F_Q": [
+        65712,
+        810,
+        4063,
+        406,
+        13
+      ]
+    },
+    "val": {
+      "records": [
+        "111",
+        "200",
+        "213",
+        "222"
+      ],
+      "subjects": [
+        "s111",
+        "s200",
+        "s213",
+        "s222"
+      ],
+      "beats": 10451,
+      "counts_N_S_V_F_Q": [
+        8774,
+        267,
+        1046,
+        364,
+        0
+      ]
+    }
+  },
+  "test_records": [
+    "118",
+    "124",
+    "207",
+    "214",
+    "219",
+    "223",
+    "231",
+    "232",
+    "233"
+  ],
+  "recipes": {
+    "reference": {
+      "optimizer": "Adam",
+      "lr": 0.002,
+      "weight_decay": 0.0,
+      "epochs": 15,
+      "rr_mask_probability": 0.0,
+      "waveform_noise_sd": 0.0
+    },
+    "regularized": {
+      "optimizer": "AdamW",
+      "lr": 0.0005,
+      "weight_decay": 0.01,
+      "epochs": 20,
+      "rr_mask_probability": 0.25,
+      "waveform_noise_sd": 0.02
+    }
+  },
+  "architecture_changes": "None; use existing models.py including existing classifier dropout probabilities.",
+  "batch_size": 256,
+  "threads_per_job": 2,
+  "pilot_seed": 42,
+  "final_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "class_weights": "sqrt inverse training frequency clipped to [0.5,5], recomputed for revised training partition",
+  "checkpoint_selection": "Maximum validation five-class Macro-F1; ties broken by Class-V average precision, then lower weighted validation loss.",
+  "recipe_selection": "Choose separately per architecture by pilot seed-42 selected checkpoint on the same validation set; exact ties prefer reference.",
+  "scheduler": {
+    "reference": "ReduceLROnPlateau on global weighted validation cross-entropy, factor 0.5, patience 3",
+    "regularized": "CosineAnnealingLR to lr/20 over 20 epochs"
+  },
+  "early_stopping": "None: complete the fixed epoch budget; keep best checkpoint by prespecified validation objective.",
+  "loss_aggregation": "Sum weighted cross-entropy numerators divided by sum of target class weights, consistently for all seeds.",
+  "ptq": "After all fits: existing folded per-tensor symmetric max quantizer, W8A8/W4A8/W4A4; fixed uniform random 500-beat revised-training calibration sample, seed 42.",
+  "test_policy": "No test arrays in preparation, training, or selection. Test evaluation only after all 15 selected-recipe fits. Test has been inspected previously; revised results are not a newly untouched holdout. No retuning after test evaluation.",
+  "comparison_scope": "Split and recipe can both change; comparison with original results does not isolate one causal training improvement. Seed 42 participates in recipe selection and the final five-seed summary.",
+  "versions": {
+    "torch": "2.14.0+cu130",
+    "numpy": "2.5.3"
+  }
+}

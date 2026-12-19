@@ -1,0 +1,40 @@
+{
+  "study": "Complete all five legacy Transformer seeds with uniform single-site precision probes",
+  "created_utc": "2026-11-18T13:36:26Z",
+  "additional_seeds": [
+    43,
+    44,
+    46
+  ],
+  "already_in_primary_study": [
+    42,
+    45
+  ],
+  "source_sha256": "2d7db6917f23d98a43e06247f768edb713b81a445fc05f9a6afb3441e7dfaa68",
+  "parent_source_hashes": {
+    "src/models.py": "f7a096fa99eacec509b86a4162eebea2aa36513f13e7cbed13abae99070ee973",
+    "src/quantization_contract.py": "eb6480acfc9cbd68d3c6a25501def5c4f506c7344f2100a95bb00b634085aedf",
+    "src/quantize_eval.py": "5b26c46302801096001955b0e96a6ddb225e1685102dde08175a6815d55ecc18",
+    "src/data_loader.py": "93c8ef4f1217516681b697e00accc9a991f52dc337e4db89ac43c76593e87210",
+    "src/per_channel_ptq_pilot.py": "e6193c09cc2ccd8f2672f8bdeb8436246fbe1cfb7b7e08cb1e4cd3715254ad30",
+    "src/activation_range_pilot.py": "09d886a6f65f5504bfb102f44409e39694df5af54f2088af1b73e1c05da46ce4",
+    "src/relu_signedness_pilot.py": "cb3c8adfc78371eb531e75102f8592ecb74aa314138cb6f86fa42b719b4cb25c",
+    "src/ptq_confirmation.py": "8abc8316468200a3fc5b966340f34ee1f2f5967575868e617443d6f05fd918f0",
+    "src/matched_qat.py": "d2022235c040e98decb9d34bd61dfb0ec4a2989b7667df016f1b7e928adac46c",
+    "src/quantization_mechanisms.py": "accb69ac20359131e4c3dfc1d9129f683ba45cbf6bde1fa284152a6341b48db9"
+  },
+  "reference_hashes": {
+    "results/quantization_mechanisms/protocol.json": "ab3475483d96d1a10acf38d01d642efa809fe10647afa0b50464cf843265feb0",
+    "results/quantization_mechanisms/completion.json": "a491114fd1a944c8dadb5ce9f4d2b470023c527edb4f8caf6c1830faed27d3b5",
+    "results/quantization_mechanisms/beat_metadata.npz": "b4bf0b698496d2c0bd7c506e5970efd40acdcd6a1fc08ac33ce25538e34f1b1f",
+    "results/quantization_mechanisms/runs/transformer_43_legacy.json": "f503c2576d2ae0d2dc750bff4004107a2605a730db25ed9452e679a8411c9382",
+    "results/quantization_mechanisms/runs/transformer_43_legacy.npz": "346ec3e2c869933137b0d0ea144ba4148507732ddc1868f893ec7bf81da354fd",
+    "results/quantization_mechanisms/runs/transformer_44_legacy.json": "f4437bc187f25fb7123ed53872a7c6e38e08f3ad6bd8c8254a40b048c509ac2f",
+    "results/quantization_mechanisms/runs/transformer_44_legacy.npz": "c427c3acdcc5aca816a60169cf53381f83b1c8df0b306f6af8df5b194c2e31a6",
+    "results/quantization_mechanisms/runs/transformer_46_legacy.json": "f286fa9d080837122193f0eb8b3eb0ee5d4a7752cafa8cfbfce86c2ea07aef5d",
+    "results/quantization_mechanisms/runs/transformer_46_legacy.npz": "75ec5cfaaf0c8a6d0cfe3c6c1ac093913bdfbfd9df0709415fc0e1361c5739fd"
+  },
+  "design": "Every Conv1d/Linear source receives activation-only, weight-only and both FP32 restoration on both validation and test, at identical original scales and placements. No learning, refit, seed exclusion, checkpoint/policy selection, or original-result overwrite. All five legacy Transformer seeds are covered by the primary study plus this extension.",
+  "rationale": "Primary saved results show AP/argmax-recall disagreement (seed44 high AP but severe V recall loss). Extend uniformly to all remaining legacy Transformer seeds, including the less affected seed43; do not select further cases based on a favorable restoration result.",
+  "limits": "Post-hoc descriptive inference probes on already inspected data; not new untouched confirmation or a proposed mixed-precision deployment model."
+}

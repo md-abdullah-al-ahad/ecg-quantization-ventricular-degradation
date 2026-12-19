@@ -1,0 +1,54 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+
+# Local AI / graph tooling
+.claude/
+graphify-out/
+
+# Datasets (download via src/data_loader.py, src/download_incart.py, src/download_svdb.py)
+data/
+
+# Logs & experiment trackers
+*.log
+wandb/
+runs/
+
+# Large regenerable intermediate arrays & generated LaTeX tables
+results/**/*.npz
+results/fp32_baseline_investigation.json
+results/table_*.tex
+
+# Stray checkpoints (explicitly keep tracked release checkpoints)
+*.pth
+!checkpoints/*.pth
+!checkpoints/fp32_revision/*.pth
+!results/matched_qat/fits/*/*/best.pth
+!results/matched_qat/fits/*/*/inference.pth
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.out
+*.xdv
+
+# Firmware build binaries
+firmware/cortex_m/test_host
+firmware/cortex_m/test_suite
+firmware/cortex_m/*.elf
+firmware/cortex_m/*.bin
+firmware/cortex_m/*.o
+firmware/cortex_m/build/
+firmware/cortex_m/build_host/

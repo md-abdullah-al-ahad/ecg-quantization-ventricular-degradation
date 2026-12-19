@@ -1,0 +1,216 @@
+{
+  "study": "Reviewer 7: class-dependent activation distortion and fixed precision restorations",
+  "created_utc": "2026-11-18T13:20:10Z",
+  "source_hashes": {
+    "src/models.py": "f7a096fa99eacec509b86a4162eebea2aa36513f13e7cbed13abae99070ee973",
+    "src/quantization_contract.py": "eb6480acfc9cbd68d3c6a25501def5c4f506c7344f2100a95bb00b634085aedf",
+    "src/quantize_eval.py": "5b26c46302801096001955b0e96a6ddb225e1685102dde08175a6815d55ecc18",
+    "src/data_loader.py": "93c8ef4f1217516681b697e00accc9a991f52dc337e4db89ac43c76593e87210",
+    "src/per_channel_ptq_pilot.py": "e6193c09cc2ccd8f2672f8bdeb8436246fbe1cfb7b7e08cb1e4cd3715254ad30",
+    "src/activation_range_pilot.py": "09d886a6f65f5504bfb102f44409e39694df5af54f2088af1b73e1c05da46ce4",
+    "src/relu_signedness_pilot.py": "cb3c8adfc78371eb531e75102f8592ecb74aa314138cb6f86fa42b719b4cb25c",
+    "src/ptq_confirmation.py": "8abc8316468200a3fc5b966340f34ee1f2f5967575868e617443d6f05fd918f0",
+    "src/matched_qat.py": "d2022235c040e98decb9d34bd61dfb0ec4a2989b7667df016f1b7e928adac46c",
+    "src/quantization_mechanisms.py": "accb69ac20359131e4c3dfc1d9129f683ba45cbf6bde1fa284152a6341b48db9"
+  },
+  "reference_hashes": {
+    "results/ptq_confirmation/protocol.json": "96d4ebdc32f196da1109da9ced84811e996e8ad99fa301b87976fbe3ca4b8cde",
+    "results/ptq_confirmation/development.json": "34e2aa71b51c92e0fc97b29031a2ed04a0bbc6b3a3937e85aa9a52b24600b08b",
+    "results/ptq_confirmation/selection.json": "0a625e1b970e100b28119babaaf70f1e075163bd6fe675eac3634c6f07fb9311",
+    "results/ptq_confirmation/evaluation.json": "010d50ba147804caecbd6a2f94812ef0b40164ad8f64fce28d34f7a91a7527a0",
+    "results/ptq_confirmation/validation_scores.npz": "d9ecf897f61d1a84a53419e1df8f9dcd10754614b6eb53fcfe81a2e3877891cf",
+    "results/ptq_confirmation/test_scores.npz": "bcda0ca90d5b3d4dcacf44441ff3914e022600f1f27641fcaa778cf83eb1e72f",
+    "results/matched_qat/protocol.json": "dcbbf8c56bb0195b1083dde5229ee3f0ba993cf26ef80e4423471dae2e28edd5",
+    "results/matched_qat/development.json": "c26e722b6f5053d1e89c66b6a92c1d5ff22b8f02e058420d0584107667d76e21",
+    "results/matched_qat/selection.json": "d1f305789a23d930e7906265c7b40cf00c5fdc4008167c1134064914d68f2069",
+    "results/matched_qat/evaluation.json": "d11ae24195aa55b8644f0eb0be211e30d45cf2d833498850f9fdcf9f0d0e00fa",
+    "results/matched_qat/test_scores.npz": "990c875820e89464d480a8ea5e72e0898658f69bf94275dc2964a129a1005896",
+    "checkpoints/cnn_fp32_best.pth": "7bbf6d3fd1ba473f2fca40fc207d92c5f2ac50fcf59e4137af9416668e832846",
+    "results/matched_qat/fits/cnn_42/qat/best.pth": "098bc6cbbd26a7b6a0943cb5a20f3d26826a1584e09c1c3b76b53cae2d8f3a9d",
+    "results/matched_qat/fits/cnn_42/qat/validation_scores.npz": "0ed062fe8cadb6c0006f3d6cf3f7819ea8497d4b2aca1965ae58275ba751daa9",
+    "results/matched_qat/fits/cnn_42/qat/inference.pth": "2e4b35ad6792cbc7ed9e60bfbfce10f58261e4aac8e7d2dc0eb5079f2b0a54e3",
+    "checkpoints/cnn_fp32_seed43_best.pth": "ea8e1a8ab41267e0c26675ec08d9fc098eeaa5a526c90e7b5231103fdb19ecf2",
+    "results/matched_qat/fits/cnn_43/qat/best.pth": "ddf8ce4c4758dab31b03e6c8f21ae8f060b9efc3be3033abbebb2730c14b4ef3",
+    "results/matched_qat/fits/cnn_43/qat/validation_scores.npz": "b5ec45e86d82c99e275204bf0bba2a1c51f084cb71490529e2a0e5196dcea90f",
+    "results/matched_qat/fits/cnn_43/qat/inference.pth": "b8d6231012b4f27775b661b8aed9f2c8909a19c93cb9122b4d1e29b15c93d6d6",
+    "checkpoints/cnn_fp32_seed44_best.pth": "e8659349e505184835ed8ab093e636fd351ea26527ea1b281399c9c77c979f5a",
+    "results/matched_qat/fits/cnn_44/qat/best.pth": "52468851de20fc784b8fa32b71639d2270ddfbb3c24be58d7cd4a16e27ddc688",
+    "results/matched_qat/fits/cnn_44/qat/validation_scores.npz": "fa7dda54396cd1ea21a964bc29bf9e9f4f69f4e0b551ef86d28644b3b7334360",
+    "results/matched_qat/fits/cnn_44/qat/inference.pth": "237733455b94c58fff02f684a7f2a0e9b9e1e744126fe51afb148eb9b6c6eea9",
+    "checkpoints/cnn_fp32_seed45_best.pth": "b24b6f5c17e0a3556d1c196745c6510970f5349afe3244873ce127e1a4679cba",
+    "results/matched_qat/fits/cnn_45/qat/best.pth": "a5b8158ab395eed03f843a55cff4432727637ec0591e43c4a397faec4bdc7e35",
+    "results/matched_qat/fits/cnn_45/qat/validation_scores.npz": "8ca52fa440e25e1d78873ae330ef47a6d617852b2f23a27f07c9f03cf268565f",
+    "results/matched_qat/fits/cnn_45/qat/inference.pth": "9f19d065791a6568d1d304d34b9c97af18edcbed34e7183452afa9809bd8ffe0",
+    "checkpoints/cnn_fp32_seed46_best.pth": "36bd30a05fe6943c843abd5a79c88e1dbc0bf5c40d08b2e209cc10c5a592b853",
+    "results/matched_qat/fits/cnn_46/qat/best.pth": "ba184130ef9c0e9263e716593914052220ca3e14edead9a64323c94da7a3ad41",
+    "results/matched_qat/fits/cnn_46/qat/validation_scores.npz": "aef042b5a0cf0a87246c61fd3cee942f192561c398d4ed46a1e75809c2d24c49",
+    "results/matched_qat/fits/cnn_46/qat/inference.pth": "5b0ffcb167d06146c56557cb9762d24e5cf93d2606e2725d7968f0bf034d3e50",
+    "checkpoints/tcn_fp32_best.pth": "8f49a5d5144dd7b1114649c095f44b81ce1e81d67d31881b61776253fd89b6fc",
+    "results/matched_qat/fits/tcn_42/qat/best.pth": "b3d20e74419807110b11f1b91e6ebd0dbef01c70090ca3e05fe245c4ffaabcc2",
+    "results/matched_qat/fits/tcn_42/qat/validation_scores.npz": "29e2fadd0be6408c2790cf3eae6d793da03969451d2995145908cd3a13145b3e",
+    "results/matched_qat/fits/tcn_42/qat/inference.pth": "c67bd05120b3236b5be46d319f2692704b10df3c326583f6159bfd43e7fc030c",
+    "checkpoints/tcn_fp32_seed43_best.pth": "3564b0860f04327bb281ee2a6d515a0b1e0b1787c735b02efa194db520bf3a4e",
+    "results/matched_qat/fits/tcn_43/qat/best.pth": "c5d88c108753ffbc1cd60e2615b6bbb9727944e9353eb0798aac70050511cdc2",
+    "results/matched_qat/fits/tcn_43/qat/validation_scores.npz": "f4709a5993fcfef17803bc66dfe9d179ea3be1ce89109f1642a0a2c600519794",
+    "results/matched_qat/fits/tcn_43/qat/inference.pth": "da168fef2700681b1be68d74b2ff6f581e423d0ac8b68e9c65698bd5df017c9b",
+    "checkpoints/tcn_fp32_seed44_best.pth": "71d154912d1dff703a9382af0ad385a8f406f5b454bed045976e79643064af03",
+    "results/matched_qat/fits/tcn_44/qat/best.pth": "46cb8cb2ad018b7048431cd8235d734afd0b2160da0b7ef2f111e340f14b4528",
+    "results/matched_qat/fits/tcn_44/qat/validation_scores.npz": "deb80a0a37ee9a9ef2ba8f11ee0b96c2b62250877afb0f0314dfc2e6b90d3ec5",
+    "results/matched_qat/fits/tcn_44/qat/inference.pth": "20faaf8b316b7c9959bfcbfcfc0091a266098c213d9ddde70d868306c27d945e",
+    "checkpoints/tcn_fp32_seed45_best.pth": "5613de79ddf8d23a8d237e398daef9964c85fe5362851c3448868c2acba16016",
+    "results/matched_qat/fits/tcn_45/qat/best.pth": "76f9b804593389593bfa539ed696cfb33b91c11ca98663c307be2772cbcb1875",
+    "results/matched_qat/fits/tcn_45/qat/validation_scores.npz": "2f46eb84b3481332afc62a82941811af819bb37913b52be4f57880da87635507",
+    "results/matched_qat/fits/tcn_45/qat/inference.pth": "41e4aab6dc911cbdeae0c980bb950d9b99c282b59a1f46a549783d7c7f499987",
+    "checkpoints/tcn_fp32_seed46_best.pth": "fb16ba16627d8ac35435f799ea6638ee009ba7351b96a085b22b366b41cf6389",
+    "results/matched_qat/fits/tcn_46/qat/best.pth": "fe0a54638dc8aeaab461056efb556880a79a7c8700778c737e6b4dd75c1e4117",
+    "results/matched_qat/fits/tcn_46/qat/validation_scores.npz": "65fdc2ef08b1e2514b0315afb416d19f7d475658f010d9645075c4ddd4db5ad6",
+    "results/matched_qat/fits/tcn_46/qat/inference.pth": "ba228d407ad385bd04134d734dfaa78c44a8ca2c2642f35b0d5e2cdca1491b1a",
+    "checkpoints/transformer_fp32_best.pth": "4b19d3df5d3767af4568225906ebd85ca7774b1d30cd060139e30013c2e413f0",
+    "results/matched_qat/fits/transformer_42/qat/best.pth": "fd923484701333d5e66bb973528234ccde0ac6c33b30609174f1050ec784b7df",
+    "results/matched_qat/fits/transformer_42/qat/validation_scores.npz": "b788359ac4018c468d5d155fc33083ff76d4aaa37eb77806372ec705abc1f837",
+    "results/matched_qat/fits/transformer_42/qat/inference.pth": "43c4b6aafd601d0d562804e81a67b55139c87ba354c81f6eb8d77d2ce5a6c842",
+    "checkpoints/transformer_fp32_seed43_best.pth": "b08cd4eb1950af95dcfa70a7fc4b3e1e324756ab2c6d5b31f961314caa4257c0",
+    "results/matched_qat/fits/transformer_43/qat/best.pth": "4f135144981db0f66fd1fe54322d3aaa57c4aea21ef38cc5b7f6bc4c8274e81b",
+    "results/matched_qat/fits/transformer_43/qat/validation_scores.npz": "58100f42cea0c744f1e427ed3be87d5acf6bed872c3b419ba8fc670206694156",
+    "results/matched_qat/fits/transformer_43/qat/inference.pth": "5002561ec0e9eff757ed0359a01b3ce4eb95ec0cf3aeefb0d97d985f40142894",
+    "checkpoints/transformer_fp32_seed44_best.pth": "325dd33ebbb9e82ce57657b1c50e1426a9bfe0c6170462f442301d4d1dc5d733",
+    "results/matched_qat/fits/transformer_44/qat/best.pth": "1860369bb8639fad168da5d4bcfc6ac7ded7f7c95ce605706f7c9fe2f4fbfce1",
+    "results/matched_qat/fits/transformer_44/qat/validation_scores.npz": "88382ebe5f2ba143840533ef2558c86f09d896ff175107c686a41e880bbdeeb4",
+    "results/matched_qat/fits/transformer_44/qat/inference.pth": "fda4c23e6919d1e9fd44d6daca830796abbe67a5ece7c376041c36c7f0869464",
+    "checkpoints/transformer_fp32_seed45_best.pth": "bec7577a7756ed6044abf8dd650fe59d87e374fbba26c00ce62e81e6f1445492",
+    "results/matched_qat/fits/transformer_45/qat/best.pth": "01785aca7cbdf75d6c5cff15d987e3fa8830a55543acebfef1b3ccbcf73e660b",
+    "results/matched_qat/fits/transformer_45/qat/validation_scores.npz": "b20c97b3a6f4b626a58ed373bde0461f1d3f61240c49852ec627963da2d60818",
+    "results/matched_qat/fits/transformer_45/qat/inference.pth": "4092f1c0b08e5b56ed2515fca07bcbda5bb47641de233b1d9db519801f99ae20",
+    "checkpoints/transformer_fp32_seed46_best.pth": "6ee5fc7f5ffd643bfdfe6fba6c6908df0d5f9543639f20c80f7b8417c59fc2d5",
+    "results/matched_qat/fits/transformer_46/qat/best.pth": "05eb860bcda32ca05ab1a86b1dd99a827845ed902d973fc7be751a84428c0dc9",
+    "results/matched_qat/fits/transformer_46/qat/validation_scores.npz": "468353636e80c332145b17b3a6f158b5d911b13bbaad10d61c1ad26831e9860d",
+    "results/matched_qat/fits/transformer_46/qat/inference.pth": "db5a8a5698b6ef0bc51b7469e2dd1dbfe245b354b75b1b12b684315d212f409a"
+  },
+  "pilot_data_sha256": "0e3a8a96938008f82bc84f3507e9b50efd0ff60a7bf82ab5780abaf67aa4685b",
+  "original_dataset_sha256": "5d073bfc48b97dae9122869793f508e5ba2a81af72aac5edc4af344408c2d37e",
+  "architectures": [
+    "cnn",
+    "tcn",
+    "transformer"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "variants": [
+    "legacy",
+    "selected_ptq",
+    "qat"
+  ],
+  "focus_cases": [
+    [
+      "cnn",
+      42,
+      "legacy"
+    ],
+    [
+      "transformer",
+      42,
+      "legacy"
+    ],
+    [
+      "transformer",
+      45,
+      "legacy"
+    ],
+    [
+      "tcn",
+      45,
+      "selected_ptq"
+    ],
+    [
+      "tcn",
+      45,
+      "qat"
+    ]
+  ],
+  "restoration_kinds": [
+    "activation",
+    "weight",
+    "both"
+  ],
+  "site_names": {
+    "cnn": [
+      "stage1.0",
+      "stage2.0",
+      "stage3.0",
+      "rr_fc.0",
+      "classifier.0",
+      "classifier.3"
+    ],
+    "tcn": [
+      "stem.0",
+      "block1.conv1",
+      "block1.conv2",
+      "block2.conv1",
+      "block2.conv2",
+      "block3.conv1",
+      "block3.conv2",
+      "rr_fc.0",
+      "classifier.0",
+      "classifier.3"
+    ],
+    "transformer": [
+      "conv_embed",
+      "rr_proj",
+      "mha.q_proj",
+      "mha.k_proj",
+      "mha.v_proj",
+      "mha.out_proj",
+      "ffn.0",
+      "ffn.2",
+      "classifier"
+    ]
+  },
+  "statistics": [
+    "outside_range_fraction",
+    "rounded_overflow_fraction",
+    "zero_code_fraction",
+    "new_zero_fraction",
+    "nonzero_input_fraction",
+    "mse",
+    "energy",
+    "mean_abs_over_step",
+    "max_abs_over_bound",
+    "edge_code_fraction"
+  ],
+  "beat_features": [
+    "z_beat_max_abs",
+    "z_beat_peak_to_peak",
+    "z_beat_mean_abs_difference",
+    "z_beat_max_abs_difference",
+    "normalized_pre_rr",
+    "normalized_post_rr"
+  ],
+  "partitions": "Same 500 original-training calibration beats, full validation, and full test partitions. No retraining, range refit, seed exclusion, threshold/model/policy/checkpoint selection, or manuscript edits.",
+  "observation": "Measure quantizer-input activations in the actual W4A4 stream, and prospectively apply the same grids to activations of its unrounded FP32 shadow stream without changing that FP32 stream. QAT shadow weights are from its selected trained checkpoint, not the original FP32 checkpoint. Other FP32 parameters/biases remain unchanged.",
+  "definitions": "Outside-range: x below qmin*S or above qmax*S. Actual rounded overflow: round(x/S) outside integer bounds. Edge-code occupancy is NOT a clipping count; unsigned zero is an edge code. New zeroing requires x!=0 and output code=0. Report new-zero/nonzero pooled ratio separately from natural ReLU zeros. Relative error energy is summed per-beat MSE divided by summed per-beat input energy. Group rates average per beat; fixed layer shape makes these element-weighted rates equivalent within that layer.",
+  "interventions": "All 45 models receive global activation-only, weight-only, and combined FP32 restorations (a fixed 2x2 precision factorial). Each of five prespecified failure cases additionally receives ALL eligible single-site activation-only, weight-only, and combined restorations on BOTH validation and test. Activation placement and every numeric scale stay frozen; biases/auxiliaries untouched; context restores the exact original weights and hooks after every intervention.",
+  "failure_cases": "Cases were selected descriptively from already inspected results: original CNN42 false-V collapse, original Transformer42/45 degradation, and selected-PTQ versus QAT TCN45 failure/recovery. These are post-hoc controlled inference ablations, not an independent untouched confirmatory benchmark. Report every site/outcome, including harmful restorations, and do not promote a test-winning intervention to a proposed final model.",
+  "features": "ECG inputs are per-beat z-score normalized, so waveform features describe standardized shape, not physiological voltage or raw R-wave amplitude. RR inputs are the existing clipped per-record-median-normalized pre/post RR values. Descriptive feature/distortion correlations are within class and do not establish morphology causation.",
+  "uncertainty": "Summaries across five original training checkpoints on one fixed subject split and one calibration draw; not patient/record confidence intervals. N/V group comparisons use class-normalized rates, not raw sample counts. Correct/missed groups are defined separately by each stream's own predictions.",
+  "artifacts": "Persist per-beat layer statistics and all baseline/shadow/restoration logits, predictions, probabilities and complete five-class metrics per model; save class/error-group summaries, immutable hashes, restoration definitions, prior-output reproduction checks and post-restoration equivalence. Save each completed model atomically to survive environment interruptions.",
+  "compute": "Inference-only local CUDA analysis on the available GPU; do not start CPU training or require a new cloud allocation.",
+  "compatible_protocol_sha256": [
+    "2cc48525e3babe8a961cf22f29af587926766f855c2dfdb2aebb4e34d8908360"
+  ],
+  "verification_amendments": [
+    {
+      "change": "Verification only: if original T4 probabilities differ by >1e-5, require bit-exact observer logits versus the original evaluator rerun on the current GPU. Class predictions must still match the original reference. No model, range, statistic, intervention, or outcome computation changed. Retain 42 completed runs under their original protocol hash.",
+      "evidence": "device_reproduction_check.json: Transformer46 legacy test; exactly one N beat differs versus T4, all class predictions match, observer and canonical current-device logits are bit-exact.",
+      "completed_runs_preserved": 42
+    }
+  ],
+  "provenance_hashes": {
+    "results/quantization_mechanisms/provenance/protocol_v1.json": "2cc48525e3babe8a961cf22f29af587926766f855c2dfdb2aebb4e34d8908360",
+    "results/quantization_mechanisms/provenance/quantization_mechanisms_v1.py": "8cb47845ef9d15ccae8fa583ab4cad2b1155a4056c1d9faa039188c04217f685"
+  }
+}

@@ -1,0 +1,16 @@
+cnn reference 43 epoch 1 trainAcc 97.1 valAcc 86.85 valMacroF1 44.21 valVAP 98.89
+cnn reference 43 epoch 2 trainAcc 98.26 valAcc 90.89 valMacroF1 47.97 valVAP 99.04
+cnn reference 43 epoch 3 trainAcc 98.47 valAcc 91.97 valMacroF1 47.43 valVAP 98.73
+cnn reference 43 epoch 4 trainAcc 98.69 valAcc 91.01 valMacroF1 47.17 valVAP 98.47
+cnn reference 43 epoch 5 trainAcc 98.79 valAcc 89.44 valMacroF1 47.7 valVAP 98.23
+cnn reference 43 epoch 6 trainAcc 99.01 valAcc 91.24 valMacroF1 48.64 valVAP 98.59
+cnn reference 43 epoch 7 trainAcc 99.04 valAcc 88.49 valMacroF1 51.88 valVAP 97.12
+cnn reference 43 epoch 8 trainAcc 99.04 valAcc 91.0 valMacroF1 47.33 valVAP 98.48
+cnn reference 43 epoch 9 trainAcc 99.11 valAcc 89.66 valMacroF1 45.79 valVAP 99.0
+cnn reference 43 epoch 10 trainAcc 99.07 valAcc 91.1 valMacroF1 47.31 valVAP 98.96
+cnn reference 43 epoch 11 trainAcc 99.11 valAcc 89.89 valMacroF1 46.79 valVAP 97.73
+cnn reference 43 epoch 12 trainAcc 99.31 valAcc 89.88 valMacroF1 46.79 valVAP 98.48
+cnn reference 43 epoch 13 trainAcc 99.27 valAcc 90.47 valMacroF1 47.19 valVAP 98.41
+cnn reference 43 epoch 14 trainAcc 99.3 valAcc 89.42 valMacroF1 46.63 valVAP 98.67
+cnn reference 43 epoch 15 trainAcc 99.29 valAcc 89.87 valMacroF1 47.02 valVAP 98.29
+COMPLETE cnn reference 43 selected epoch 7

@@ -1,0 +1,214 @@
+{
+  "model": "tcn",
+  "precision": "W8A8",
+  "weight_bits": 8,
+  "activation_bits": 8,
+  "calibration": {
+    "strategy": "stratified",
+    "samples": 500,
+    "seed": 42
+  },
+  "batchnorm_folding": [
+    {
+      "conv": "stem.0",
+      "batchnorm": "stem.1"
+    },
+    {
+      "conv": "block1.conv1",
+      "batchnorm": "block1.bn1"
+    },
+    {
+      "conv": "block1.conv2",
+      "batchnorm": "block1.bn2"
+    },
+    {
+      "conv": "block2.conv1",
+      "batchnorm": "block2.bn1"
+    },
+    {
+      "conv": "block2.conv2",
+      "batchnorm": "block2.bn2"
+    },
+    {
+      "conv": "block3.conv1",
+      "batchnorm": "block3.bn1"
+    },
+    {
+      "conv": "block3.conv2",
+      "batchnorm": "block3.bn2"
+    }
+  ],
+  "runtime_scope": "serialization only; not bit-exact CMSIS-NN validation",
+  "tensors": [
+    {
+      "name": "stem.0.weight",
+      "role": "conv_or_linear_weight",
+      "storage": "int8",
+      "elements": 120,
+      "bytes": 120,
+      "scale": 0.01874729967492772
+    },
+    {
+      "name": "stem.0.bias",
+      "role": "bias",
+      "storage": "fp32",
+      "elements": 24,
+      "bytes": 96
+    },
+    {
+      "name": "block1.conv1.weight",
+      "role": "conv_or_linear_weight",
+      "storage": "int8",
+      "elements": 1728,
+      "bytes": 1728,
+      "scale": 0.003192679384561974
+    },
+    {
+      "name": "block1.conv1.bias",
+      "role": "bias",
+      "storage": "fp32",
+      "elements": 24,
+      "bytes": 96
+    },
+    {
+      "name": "block1.conv2.weight",
+      "role": "conv_or_linear_weight",
+      "storage": "int8",
+      "elements": 1728,
+      "bytes": 1728,
+      "scale": 0.005815144598953367
+    },
+    {
+      "name": "block1.conv2.bias",
+      "role": "bias",
+      "storage": "fp32",
+      "elements": 24,
+      "bytes": 96
+    },
+    {
+      "name": "block2.conv1.weight",
+      "role": "conv_or_linear_weight",
+      "storage": "int8",
+      "elements": 1728,
+      "bytes": 1728,
+      "scale": 0.0032500821774400124
+    },
+    {
+      "name": "block2.conv1.bias",
+      "role": "bias",
+      "storage": "fp32",
+      "elements": 24,
+      "bytes": 96
+    },
+    {
+      "name": "block2.conv2.weight",
+      "role": "conv_or_linear_weight",
+      "storage": "int8",
+      "elements": 1728,
+      "bytes": 1728,
+      "scale": 0.00564361040986429
+    },
+    {
+      "name": "block2.conv2.bias",
+      "role": "bias",
+      "storage": "fp32",
+      "elements": 24,
+      "bytes": 96
+    },
+    {
+      "name": "block3.conv1.weight",
+      "role": "conv_or_linear_weight",
+      "storage": "int8",
+      "elements": 1728,
+      "bytes": 1728,
+      "scale": 0.0017467882689528578
+    },
+    {
+      "name": "block3.conv1.bias",
+      "role": "bias",
+      "storage": "fp32",
+      "elements": 24,
+      "bytes": 96
+    },
+    {
+      "name": "block3.conv2.weight",
+      "role": "conv_or_linear_weight",
+      "storage": "int8",
+      "elements": 1728,
+      "bytes": 1728,
+      "scale": 0.006542636184241828
+    },
+    {
+      "name": "block3.conv2.bias",
+      "role": "bias",
+      "storage": "fp32",
+      "elements": 24,
+      "bytes": 96
+    },
+    {
+      "name": "rr_fc.0.weight",
+      "role": "conv_or_linear_weight",
+      "storage": "int8",
+      "elements": 32,
+      "bytes": 32,
+      "scale": 0.007776145859966128
+    },
+    {
+      "name": "rr_fc.0.bias",
+      "role": "bias",
+      "storage": "fp32",
+      "elements": 16,
+      "bytes": 64
+    },
+    {
+      "name": "classifier.0.weight",
+      "role": "conv_or_linear_weight",
+      "storage": "int8",
+      "elements": 1280,
+      "bytes": 1280,
+      "scale": 0.005151215031391054
+    },
+    {
+      "name": "classifier.0.bias",
+      "role": "bias",
+      "storage": "fp32",
+      "elements": 32,
+      "bytes": 128
+    },
+    {
+      "name": "classifier.3.weight",
+      "role": "conv_or_linear_weight",
+      "storage": "int8",
+      "elements": 160,
+      "bytes": 160,
+      "scale": 0.004029008347218431
+    },
+    {
+      "name": "classifier.3.bias",
+      "role": "bias",
+      "storage": "fp32",
+      "elements": 5,
+      "bytes": 20
+    }
+  ],
+  "activation_scales": {
+    "block1.conv1": 0.07153462237260473,
+    "block1.conv2": 0.09255206491064838,
+    "block2.conv1": 0.05587727629293607,
+    "block2.conv2": 0.08724477722888857,
+    "block3.conv1": 0.07322658328559455,
+    "block3.conv2": 0.09916142591341275,
+    "classifier.0": 0.04437690269289993,
+    "classifier.3": 0.06032629463616319,
+    "rr_fc.0": 0.01995458753090205,
+    "stem.0": 0.06643681263360451
+  },
+  "summary": {
+    "parameter_elements": 12181,
+    "low_bit_weight_bytes": 11960,
+    "fp32_auxiliary_bytes": 884,
+    "activation_scale_bytes": 40,
+    "serialized_model_bytes": 12924,
+    "weight_scale_bytes": 40
+  }
+}
